@@ -77,6 +77,8 @@ public final class DefectLogger {
     }
 
     private static String q(String s) {
-        return "\"" + (s == null ? "" : s.replace("\"", "\"\"")) + "\"";
+        // one defect = one CSV line: line breaks inside a field become " / " so every CSV reader agrees
+        String flat = s == null ? "" : s.replace("\r", "").replace("\n", " / ");
+        return "\"" + flat.replace("\"", "\"\"") + "\"";
     }
 }

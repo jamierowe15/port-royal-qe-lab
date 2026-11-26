@@ -1,4 +1,4 @@
--- PRQE schema for the Port Royal QE Lab (DB2 for z/OS / Db2 LUW syntax; also valid in H2 MODE=DB2)
+-- PRQE schema for the Port Royal QE Lab (DB2 for z/OS and Db2 LUW syntax, also valid in H2 MODE=DB2)
 CREATE SCHEMA PRQE;
 DROP TABLE PRQE.TXN_HISTORY;
 DROP TABLE PRQE.ACCOUNT;

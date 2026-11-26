@@ -41,9 +41,11 @@ public final class Db2Loader {
         } catch (IOException e) {
             throw new SQLException(e);
         }
+        // remove "--" comments BEFORE splitting: a comment may itself contain a ';'
+        String sqlOnly = ddl.replaceAll("(?m)--.*$", "");
         try (Statement st = con.createStatement()) {
-            for (String sql : ddl.split(";")) {
-                String s = sql.replaceAll("(?m)^--.*$", "").trim();
+            for (String sql : sqlOnly.split(";")) {
+                String s = sql.trim();
                 if (s.isEmpty()) {
                     continue;
                 }
