@@ -1,0 +1,13 @@
+# build output
+java/target/
+target/
+host/loadlib/*
+!host/loadlib/.keep
+# datasets created by runs (the seed data is kept)
+host/datasets/PRQE.*
+host/datasets/tmp/
+host/sysout/
+# local
+.idea/
+.vscode/
+*.iml
