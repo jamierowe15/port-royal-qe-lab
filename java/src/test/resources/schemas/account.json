@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Account",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["acctId", "custId", "type", "status", "statusText", "name", "balance", "odLimit", "held", "available", "lastTxnDate"],
+  "properties": {
+    "acctId":      {"type": "string", "pattern": "^A[0-9]{9}$"},
+    "custId":      {"type": "string", "pattern": "^C[0-9]{7}$"},
+    "type":        {"enum": ["CHQ", "SAV"]},
+    "status":      {"enum": ["A", "C", "F"]},
+    "statusText":  {"enum": ["ACTIVE", "CLOSED", "FROZEN"]},
+    "name":        {"type": "string", "maxLength": 30},
+    "balance":     {"type": "number"},
+    "odLimit":     {"type": "number", "minimum": 0},
+    "held":        {"type": "number", "minimum": 0},
+    "available":   {"type": "number"},
+    "lastTxnDate": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+  }
+}

@@ -1,0 +1,13 @@
+Test Case ID,Summary,Component,Priority,Type,Requirement,Preconditions,Steps,Expected Result,Automation Status
+PRQE-TC-001,Batch posts valid transactions,ACCTUPD,High,Functional,BR-09,smoke profile,"1. Submit PRACCTD 2. Check JESMSGLG",MAXCC 0004; 6 posted 7 rejected,Automated
+PRQE-TC-002,Withdrawal equal to available funds posts,ACCTUPD,High,Boundary,BR-04,smoke profile,"1. Submit PRACCTD 2. File-AID browse A000000005",Balance 0.00; no reject,Automated
+PRQE-TC-003,Non-numeric amount rejected not abended,ACCTUPD,High,Negative,BR-07,smoke profile,"1. File-AID validate TRAN.DAILY 2. Submit PRACCTD",Validate flags record 11; R007 reject; no S0C7,Automated
+PRQE-TC-004,Missing master gives JCL error,PRACCTD,Medium,Negative,,master deleted,"1. Submit PRACCTD",IEF212I DATA SET NOT FOUND; MAXCC 16,Automated
+PRQE-TC-005,Restart after RC 12,PRACCTD,Medium,Operational,BR-11,unsorted input,"1. Run ACCTUNS 2. Fix input 3. Resubmit PRACCTD",Second run MAXCC 4 and outputs replaced by STEP005,Manual
+PRQE-TC-006,Operator reads control report,ACCTUPD,Low,Exploratory,BR-09,batch ran,"1. Open STEP030 SYSUT2 2. Compare totals with TXNLOG",Totals reconcile; report readable on 80 columns,Manual
+PRQE-TC-007,Teller inquiry shows available funds,PRTN3270,High,Functional,BR-04,batch ran,"1. Sign on 2. Option 1 3. A000000007",Balance -200.00 available 0.00,Automated
+PRQE-TC-008,Screen usable with keyboard only,PRTN3270,Medium,Accessibility,,signed on,"1. Navigate with Tab/Enter/F3 only",Every function reachable; focus visible,Manual
+PRQE-TC-009,Hold equal to available accepted,Account API,High,Boundary,BR-04,batch ran,"POST hold 75.25 on A000000008",201; availableAfter 0.00,Automated
+PRQE-TC-010,Bureau outage handled,Account API,High,Resilience,,bureau down,"GET credit-summary",503 DEP503; no stack trace,Automated
+PRQE-TC-011,DB2 balances reconcile,DB2,High,Data integrity,BR-09,LOAD ran,"SELECT SUM(BALANCE) vs File-AID total",Equal,Automated
+PRQE-TC-012,IMS customer navigation,IMS,Medium,Functional,,CUSTDB loaded,"GU CUSTOMER C0000001; GNP ACCOUNT until GE",A000000001 A000000002 then GE,Automated

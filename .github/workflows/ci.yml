@@ -1,0 +1,32 @@
+name: port-royal-qe-lab
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: maven }
+      - name: Install GnuCOBOL
+        run: sudo apt-get update && sudo apt-get install -y gnucobol
+      - name: Build COBOL
+        run: mkdir -p host/loadlib && cobc -x -std=ibm -I host/copybooks -o host/loadlib/ACCTUPD host/cobol/ACCTUPD.cbl
+      - name: Unit + BDD suites (Chrome is preinstalled on the runner)
+        run: cd java && mvn -B verify -DtestFailureIgnore=true
+      - name: Traceability, quality report and requirements checklist
+        run: |
+          python3 tools/llm_test_designer.py US-04 --offline
+          python3 tools/rtm.py
+          python3 tools/checklist.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qe-reports
+          path: |
+            target/
+            java/target/cucumber-report.html
+            java/target/defects/
+            host/sysout/

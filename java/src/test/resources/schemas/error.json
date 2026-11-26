@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Error",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["code", "message", "correlationId"],
+  "properties": {
+    "code":          {"type": "string", "pattern": "^[A-Z]+[0-9]{3}$|^NOTFOUND$"},
+    "message":       {"type": "string", "minLength": 1},
+    "correlationId": {"type": "string", "minLength": 1}
+  }
+}
