@@ -11,3 +11,16 @@ host/sysout/
 .idea/
 .vscode/
 *.iml
+
+# Keep secrets and build output out of Git
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+__pycache__/
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
