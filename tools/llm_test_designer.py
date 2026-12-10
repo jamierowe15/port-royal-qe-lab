@@ -46,17 +46,19 @@ def read_story(story_id):
     return m.group(0).strip()
 
 
-def call_claude(prompt):
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    model = os.environ.get("LLM_MODEL", "claude-sonnet-5-5")
+def call_llm(prompt):
+    """Any OpenAI-compatible chat-completions endpoint (cloud or self-hosted)."""
+    url = os.environ["LLM_API_URL"]
+    key = os.environ["LLM_API_KEY"]
+    model = os.environ.get("LLM_MODEL", "default")
     req = urllib.request.Request(
-        "https://api.anthropic.com/v1/messages",
+        url,
         data=json.dumps({"model": model, "max_tokens": 2000,
                          "messages": [{"role": "user", "content": prompt}]}).encode(),
-        headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+        headers={"Authorization": f"Bearer {key}", "api-key": key, "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as r:
         body = json.load(r)
-    text = "".join(b.get("text", "") for b in body.get("content", []))
+    text = body["choices"][0]["message"]["content"] or ""
     return re.sub(r"^```(?:gherkin)?\s*|\s*```$", "", text.strip()), f"LLM ({model})"
 
 
