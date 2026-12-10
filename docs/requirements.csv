@@ -10,36 +10,36 @@ BR-08,business,ACCTUPD spec,A posted transaction sets ACCT-LAST-TXN-DATE to the 
 BR-09,business,ACCTUPD spec,Control totals: read = posted + rejected; report totals equal the sum of the posted log; DB2 equals the master
 BR-10,business,PRACCTD JCL,STEP040 (reject backup) runs only when STEP020 ends with RC > 0
 BR-11,business,ACCTUPD spec,Transactions out of account sequence stop the program with RC 12
-R01,posting,TD R_1523016,Contribute to test planning and perform hands-on test design / development / maintenance / automation / execution
-R02,posting,TD R_1523016,Contribute to definition of test data and environment requirements
-R03,posting,TD R_1523016,Analyze the end-to-end proposed solution (requirements / design / architecture) to develop in-scope tests
-R04,posting,TD R_1523016,Analyze / develop / debug / maintain automated and manual suites and traceability matrices; log defects and assist resolution
-R05,posting,TD R_1523016,Provide quick feedback; analyze and report on test results
-R06,posting,TD R_1523016,Use tools that support automation and test management (frameworks / test management tools)
-R07,posting,TD R_1523016,Leverage virtual assets to virtualize incomplete / unavailable code / services / databases
-R08,posting,TD R_1523016,Basic test data management; reuse automated test data provisioning
-R09,posting,TD R_1523016,Leverage DevOps tools: source code management / service virtualization / monitoring
-R10,posting,TD R_1523016,Functional and non-functional automation (performance / ORT / accessibility / security) integrated into CI/CD/CT
-R11,posting,TD R_1523016,Document end-to-end test solution designs / update knowledge bases / identify early automation opportunities
-R12,posting,TD R_1523016,Define and validate user stories / acceptance criteria / Definition of Done and Ready with the dev team
-R13,posting,TD R_1523016,Apply BDD / TDD principles with a focus on value-driven outcomes
-R14,posting,TD R_1523016,Feedback / reporting / analytics on overall quality / performance / UX / bug prevention
-R15,posting,TD R_1523016,Participate in practice communities of interest
-R16,posting,TD R_1523016,Proofs of concept for new technologies (service virtualization / DevOps / BDD / TDM)
-S1,posting,TD R_1523016,3-5 years of experience in Quality Engineering or Software Testing using industry standard tools
-S2,posting,TD R_1523016,Strong Core Java (OOP / collections / exception handling)
-S3-FILEAID,posting,TD R_1523016,Mainframe testing with File-AID / InSync
-S3-COPYBOOK,posting,TD R_1523016,Mainframe testing with copybooks
-S3-JCL,posting,TD R_1523016,Mainframe testing with JCL
-S3-PROC,posting,TD R_1523016,Mainframe testing with PROCs
-S3-IMS,posting,TD R_1523016,IMS testing
-S3-DB2,posting,TD R_1523016,DB2 testing
-S4,posting,TD R_1523016,Hands-on Selenium for host automation
-S5,posting,TD R_1523016,Cucumber framework for managing and executing test cases
-S6,posting,TD R_1523016,REST Assured for API testing and automation
-S7,posting,TD R_1523016,Understanding of SDLC / STLC / Agile
-S8,posting,TD R_1523016,Defect tracking tools such as Jira / JTMF
-S9,posting,TD R_1523016,Analyze requirements and convert them into test scenarios
-N1,nice-to-have,TD R_1523016,Exposure to CI/CD tools like Jenkins
-N2,nice-to-have,TD R_1523016,Basic Git and version control
-N3,nice-to-have,TD R_1523016,Familiarity with Large Language Models (LLMs)
+R01,posting,role profile,Contribute to test planning and perform hands-on test design / development / maintenance / automation / execution
+R02,posting,role profile,Contribute to definition of test data and environment requirements
+R03,posting,role profile,Analyze the end-to-end proposed solution (requirements / design / architecture) to develop in-scope tests
+R04,posting,role profile,Analyze / develop / debug / maintain automated and manual suites and traceability matrices; log defects and assist resolution
+R05,posting,role profile,Provide quick feedback; analyze and report on test results
+R06,posting,role profile,Use tools that support automation and test management (frameworks / test management tools)
+R07,posting,role profile,Leverage virtual assets to virtualize incomplete / unavailable code / services / databases
+R08,posting,role profile,Basic test data management; reuse automated test data provisioning
+R09,posting,role profile,Leverage DevOps tools: source code management / service virtualization / monitoring
+R10,posting,role profile,Functional and non-functional automation (performance / ORT / accessibility / security) integrated into CI/CD/CT
+R11,posting,role profile,Document end-to-end test solution designs / update knowledge bases / identify early automation opportunities
+R12,posting,role profile,Define and validate user stories / acceptance criteria / Definition of Done and Ready with the dev team
+R13,posting,role profile,Apply BDD / TDD principles with a focus on value-driven outcomes
+R14,posting,role profile,Feedback / reporting / analytics on overall quality / performance / UX / bug prevention
+R15,posting,role profile,Participate in practice communities of interest
+R16,posting,role profile,Proofs of concept for new technologies (service virtualization / DevOps / BDD / TDM)
+S1,posting,role profile,3-5 years of experience in Quality Engineering or Software Testing using industry standard tools
+S2,posting,role profile,Strong Core Java (OOP / collections / exception handling)
+S3-FILEAID,posting,role profile,Mainframe testing with File-AID / InSync
+S3-COPYBOOK,posting,role profile,Mainframe testing with copybooks
+S3-JCL,posting,role profile,Mainframe testing with JCL
+S3-PROC,posting,role profile,Mainframe testing with PROCs
+S3-IMS,posting,role profile,IMS testing
+S3-DB2,posting,role profile,DB2 testing
+S4,posting,role profile,Hands-on Selenium for host automation
+S5,posting,role profile,Cucumber framework for managing and executing test cases
+S6,posting,role profile,REST Assured for API testing and automation
+S7,posting,role profile,Understanding of SDLC / STLC / Agile
+S8,posting,role profile,Defect tracking tools such as Jira / JTMF
+S9,posting,role profile,Analyze requirements and convert them into test scenarios
+N1,nice-to-have,role profile,Exposure to CI/CD tools like Jenkins
+N2,nice-to-have,role profile,Basic Git and version control
+N3,nice-to-have,role profile,Familiarity with Large Language Models (LLMs)

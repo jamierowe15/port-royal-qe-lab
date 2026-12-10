@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-checklist.py - proves every requirement in TD posting R_1523016 (Quality Engineer I -
+checklist.py - proves every requirement in the role profile (Quality Engineer I -
 Mainframe & API Testing) against evidence produced by this run of the lab.
 
 Each requirement has one or more checks:
@@ -140,11 +140,11 @@ def main():
     scenarios = rtm.load_scenarios()
     units = rtm.load_unit_tests()
     tagmap = rtm.by_tag(scenarios)
-    lines = ["# Requirements checklist - TD Quality Engineer I, Mainframe & API Testing (R_1523016)", "",
+    lines = ["# Requirements checklist - Quality Engineer I, Mainframe & API Testing", "",
              "| # | Requirement | Result | Evidence |", "|---|---|---|---|"]
     print()
     print("=" * 104)
-    print(" PORT ROYAL QE LAB - REQUIREMENTS CHECKLIST  (TD R_1523016 Quality Engineer I - Mainframe & API Testing)")
+    print(" PORT ROYAL QE LAB - REQUIREMENTS CHECKLIST  (Quality Engineer I - Mainframe & API Testing)")
     print("=" * 104)
     all_ok = True
     counts = {"PASS": 0, "FAIL": 0, "INFO": 0}

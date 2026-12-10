@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 #  PORT ROYAL QE LAB - one command: install, build, run every suite, report
-#  Backs TD posting R_1523016 - Quality Engineer I, Mainframe & API Testing
+#  Covers the role profile - Quality Engineer I, Mainframe & API Testing
 #
 #  Usage:  bash run-lab.sh [--skip-install] [--tags "<cucumber tag expression>"]
 #                          [--demo] [--headed] [--no-git]
@@ -106,7 +106,7 @@ if [ "$GIT" -eq 1 ] && command -v git >/dev/null; then
   git config user.email >/dev/null || git config user.email "${LAB_GIT_EMAIL:-qe-lab@localhost}"
   git add -A
   if git diff --cached --quiet; then ok "git: working tree already committed ($(git rev-list --count HEAD) commits)"
-  else git commit -q -m "Port Royal QE Lab: mainframe + API test automation for TD R_1523016" && ok "git: committed ($(git rev-list --count HEAD) commits)"; fi
+  else git commit -q -m "Port Royal QE Lab: mainframe + API test automation" && ok "git: committed ($(git rev-list --count HEAD) commits)"; fi
 else
   warn "git step skipped"
 fi
@@ -139,7 +139,7 @@ step "7/8  Traceability matrix and quality report"
 python3 tools/rtm.py | sed 's/^/    /'
 
 # ----------------------------------------------------------------------------- 8. checklist
-step "8/8  Requirements checklist - TD R_1523016"
+step "8/8  Requirements checklist - role profile"
 python3 tools/checklist.py
 CHECK_RC=$?
 

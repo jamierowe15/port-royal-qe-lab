@@ -11,7 +11,7 @@ cat > "$OUT" <<'HEADER'
 #!/usr/bin/env bash
 # =============================================================================
 #  PORT ROYAL QE LAB - self-executing file
-#  Mainframe & API test automation lab for TD R_1523016 (Quality Engineer I)
+#  Mainframe & API test automation lab (Quality Engineer I)
 #
 #  bash port-royal-qe-lab.sh                 unpack to ~/port-royal-qe-lab and run everything
 #  bash port-royal-qe-lab.sh --dest DIR      unpack somewhere else
