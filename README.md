@@ -9,7 +9,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
 </p>
 <p align="center"><b>Quality engineering lab for mainframe and API testing - automated test suites, test data, defects and reporting</b></p>
-<p align="center"><code>Python</code> · <code>COBOL</code> · <code>JCL</code> · <code>SQL</code> · <code>GitHub Actions</code></p>
+<p align="center"><code>Python</code> · <code>Java</code> · <code>COBOL</code> · <code>JCL</code> · <code>SQL</code> · <code>GitHub Actions</code></p>
 <!-- polish:hero:end -->
 
 # Port Royal QE Lab
@@ -35,6 +35,7 @@ Selenium, WireMock and JUnit 5, plus copybook-driven dataset tooling, a traceabi
 - [What is in it](#-what-is-in-it)
 - [Requirements coverage](#-requirements-coverage)
 - [Honest notes – lab equivalents of bank tools](#-honest-notes--lab-equivalents-of-bank-tools)
+- [Architecture diagram](#-architecture-diagram)
 - [Roadmap](#-roadmap)
 - [License](#-license)
 <!-- polish:toc:end -->
@@ -111,6 +112,32 @@ posting requirement, with the evidence behind each one).
 - The green screen is a **web-delivered 3270-style terminal**, the way many banks expose host screens to browsers.
 
 Same tests, same techniques. On z/OS the JCL, copybooks and Gherkin carry over; only the runners change.
+
+<!-- polish:diagram -->
+## 🏗️ Architecture diagram
+
+```mermaid
+flowchart LR
+  TD[("TRAN.DAILY")] -->|SORT| AU["ACCTUPD COBOL, PROC ACCTPROC"]
+  AM[("ACCT.MASTER")] --> AU
+  AU --> NEW[("ACCT.MASTER.NEW")]
+  NEW -->|LOAD| DB2[("DB2 ACCOUNT / TXN_HISTORY")]
+  AU --> OUT[("TXNLOG, REJECTS, REPORT")]
+  AU --> IMS[("IMS CUSTDB")]
+  SVC["AccountService"] --> SCR["PRTN3270 green screen"]
+  SVC --> RAPI["Account REST API"]
+  RAPI --> CB["Credit bureau - WireMock"]
+  subgraph TESTS["Test automation"]
+    CU["Cucumber + JUnit 5"]
+    RA["REST Assured"]
+    SE["Selenium"]
+    FA["Copybook dataset tools"]
+  end
+  RA -.-> RAPI
+  SE -.-> SCR
+  FA -.-> NEW
+  CU -.-> AU
+```
 
 <!-- polish:roadmap -->
 ## 🗺️ Roadmap
