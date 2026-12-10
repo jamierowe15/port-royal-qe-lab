@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <!-- polish:hero:start -->
 <p align="center"><img src=".github/assets/banner.svg" alt="Port Royal QE Lab" width="100%"></p>
 <p align="center">
@@ -26,7 +28,18 @@ Selenium, WireMock and JUnit 5, plus copybook-driven dataset tooling, a traceabi
        PRTN3270 green screen ◀── AccountService ──▶ Account REST API ──▶ credit bureau (WireMock)
 ```
 
-## Run it (Windows 11 + WSL2 Ubuntu)
+<!-- polish:toc:start -->
+## 📑 Contents
+
+- [Run it (Windows 11 + WSL2 Ubuntu)](#-run-it-windows-11--wsl2-ubuntu)
+- [What is in it](#-what-is-in-it)
+- [Requirements coverage](#-requirements-coverage)
+- [Honest notes – lab equivalents of bank tools](#-honest-notes--lab-equivalents-of-bank-tools)
+- [Roadmap](#-roadmap)
+- [License](#-license)
+<!-- polish:toc:end -->
+
+## 🚀 Run it (Windows 11 + WSL2 Ubuntu)
 
 ```bash
 bash port-royal-qe-lab.sh          # the single self-executing file: unpacks, installs, builds, tests, reports
@@ -40,7 +53,7 @@ The script installs JDK 17, Maven, GnuCOBOL, Python 3, Git and Chrome if they ar
 runs the batch, runs all suites, builds the reports and prints the **requirements checklist** (PASS/FAIL per
 posting requirement, with the evidence behind each one).
 
-## What is in it
+## 🔹 What is in it
 
 | Area | Files |
 |---|---|
@@ -62,7 +75,7 @@ posting requirement, with the evidence behind each one).
 | CI/CD | `Jenkinsfile`, `.github/workflows/ci.yml` |
 | QE documents | `docs/` – requirements, user stories (DoR/DoD), test plan, solution design, TDM & environments, SDLC/STLC/Agile, knowledge base, POCs, manual cases, community talk |
 
-## Requirements coverage
+## ✅ Requirements coverage
 
 | Posting requirement | Where it is proven |
 |---|---|
@@ -87,7 +100,7 @@ posting requirement, with the evidence behind each one).
 | Requirements → test scenarios | `docs/requirements.md` boundary tables → tagged scenarios |
 | Jenkins / Git / LLMs | `Jenkinsfile`, git history, `tools/llm_test_designer.py` + `docs/poc-llm-test-design.md` |
 
-## Honest notes – lab equivalents of bank tools
+## 🧰 Honest notes – lab equivalents of bank tools
 - COBOL is compiled with **GnuCOBOL** in IBM mode, not Enterprise COBOL; datasets are ASCII line-sequential files with fixed LRECLs.
 - **jclrun.py** emulates the JES behaviour that matters for testing (COND, DISP, PROC expansion, symbolics) but is not z/OS.
 - **File-AID lite** reproduces File-AID/InSync functions in Java so they can run inside automated tests.
@@ -98,3 +111,20 @@ posting requirement, with the evidence behind each one).
 - The green screen is a **web-delivered 3270-style terminal**, the way many banks expose host screens to browsers.
 
 Same tests, same techniques. On z/OS the JCL, copybooks and Gherkin carry over; only the runners change.
+
+<!-- polish:roadmap -->
+## 🗺️ Roadmap
+
+- [ ] Test-results trend dashboard
+- [ ] Contract tests for every API
+- [ ] Performance tests in CI
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Jamie Rowe
+
+<!-- polish:footer:start -->
+---
+
+<p align="center">Built by <a href="https://github.com/jamierowe15">Jamie Rowe</a> · <a href="https://github.com/jamierowe15?tab=repositories">More projects</a> · <a href="#readme-top">Back to top ↑</a></p>
+<!-- polish:footer:end -->
