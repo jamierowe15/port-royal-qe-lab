@@ -3,7 +3,7 @@
 llm_test_designer.py - POC: use a Large Language Model to draft Gherkin scenarios
 from a user story, then put the draft through a review gate before anyone trusts it.
 
-  python3 tools/llm_test_designer.py US-04            # uses Claude if ANTHROPIC_API_KEY is set
+  python3 tools/llm_test_designer.py US-04            # uses an LLM if LLM_API_URL and LLM_API_KEY are set
   python3 tools/llm_test_designer.py US-04 --offline  # deterministic boundary-value fallback
 
 The draft goes to target/llm-drafts/<story>.feature. It is NOT copied into the suite:
@@ -110,11 +110,11 @@ def main():
     ap.add_argument("--offline", action="store_true")
     a = ap.parse_args()
     story = read_story(a.story)
-    if a.offline or not os.environ.get("ANTHROPIC_API_KEY"):
+    if a.offline or not (os.environ.get("LLM_API_URL") and os.environ.get("LLM_API_KEY")):
         feature, source = offline_draft(story)
     else:
         try:
-            feature, source = call_claude(PROMPT.format(story=story))
+            feature, source = call_llm(PROMPT.format(story=story))
         except Exception as e:  # network / quota problems must not break the pipeline
             print(f"LLM call failed ({e}); using the offline generator")
             feature, source = offline_draft(story)

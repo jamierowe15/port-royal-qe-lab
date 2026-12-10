@@ -131,7 +131,7 @@ else
 fi
 
 # ----------------------------------------------------------------------------- 6. LLM POC
-step "6/8  LLM-assisted test design POC (Claude if ANTHROPIC_API_KEY is set, otherwise offline)"
+step "6/8  LLM-assisted test design POC (uses an LLM if LLM_API_URL and LLM_API_KEY are set, otherwise offline)"
 python3 tools/llm_test_designer.py US-04 | sed 's/^/    /'
 
 # ----------------------------------------------------------------------------- 7. reports
