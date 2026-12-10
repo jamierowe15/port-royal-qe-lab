@@ -10,11 +10,9 @@
 <p align="center"><code>Python</code> · <code>COBOL</code> · <code>JCL</code> · <code>SQL</code> · <code>GitHub Actions</code></p>
 <!-- polish:hero:end -->
 
-
 # Port Royal QE Lab
 
-**Mainframe & API test automation lab** built to cover every requirement in TD's
-*Quality Engineer I – Mainframe & API Testing* posting (R_1523016).
+**Mainframe & API test automation lab** built to cover every requirement in a *Quality Engineer I – Mainframe & API Testing* posting.
 
 Port Royal Deposits is a small retail-deposits system with a nightly mainframe batch cycle,
 DB2 and IMS databases, a 3270-style host screen and a REST API. Around it sits a full
