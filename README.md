@@ -4,8 +4,8 @@
 <p align="center"><img src=".github/assets/banner.svg" alt="Port Royal QE Lab" width="100%"></p>
 <p align="center">
   <a href="https://github.com/jamierowe15/port-royal-qe-lab/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jamierowe15/port-royal-qe-lab/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Top language" src="https://img.shields.io/github/languages/top/jamierowe15/port-royal-qe-lab?style=flat-square">
-  <img alt="Last commit" src="https://img.shields.io/github/last-commit/jamierowe15/port-royal-qe-lab?style=flat-square">
+  <a href="java/src"><img alt="Top language" src="https://img.shields.io/github/languages/top/jamierowe15/port-royal-qe-lab?style=flat-square"></a>
+  <a href="https://github.com/jamierowe15/port-royal-qe-lab/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/jamierowe15/port-royal-qe-lab?style=flat-square"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
 </p>
 <p align="center"><b>Quality engineering lab for mainframe and API testing - automated test suites, test data, defects and reporting</b></p>
